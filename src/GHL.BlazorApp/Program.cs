@@ -77,3 +77,5 @@ app.MapRazorComponents<App>()
 app.MapControllers();
 
 app.Run();
+
+public partial class Program { }
