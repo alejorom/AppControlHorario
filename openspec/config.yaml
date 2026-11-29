@@ -4,7 +4,7 @@ schema: spec-driven
 context: |
   Aplicación web de control de horarios laborales (registro de entradas/salidas,
   pausas y reportes de tiempo trabajado).
-  Stack: .NET 8 (ASP.NET Core) con Blazor Web App (interactivo de servidor) y MudBlazor como
+  Stack: .NET 11 (ASP.NET Core) con Blazor Web App (interactivo de servidor) y MudBlazor como
   librería de componentes, Entity Framework Core como acceso a datos y SQL Server como
   base de datos. La autenticación usa ASP.NET Core
   Identity sobre la misma base de datos. No introducir otro motor de base de datos o
