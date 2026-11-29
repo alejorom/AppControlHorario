@@ -35,7 +35,7 @@
 - [ ] 6.4 Verificar que ningún `appsettings*.json` contiene credenciales ni nombres de servidor propios de un equipo
 
 ## 7. README
-- [ ] 7.1 Crear `README.md` en la raíz con descripción, stack, requisitos (SDK de .NET 8 y SQL Server o LocalDB) y estructura de la solución
+- [ ] 7.1 Crear `README.md` en la raíz con descripción, stack, requisitos (SDK de .NET 11 y SQL Server o LocalDB) y estructura de la solución
 - [ ] 7.2 Documentar la configuración de User Secrets y la aplicación de migraciones (`dotnet ef database update --project src/GHL.Infrastructure --startup-project src/GHL.BlazorApp`)
 - [ ] 7.3 Documentar el error de certificado de SQL Server ("La cadena de certificación fue emitida por una entidad en la que no se confía"): su causa, que `TrustServerCertificate=True` es solo para desarrollo y que producción requiere un certificado válido
 - [ ] 7.4 Documentar cómo ejecutar la app, el flujo de OpenSpec (`openspec validate --all` y los comandos `/opsx-*`) y el enlace a `AGENTS.md`
