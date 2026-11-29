@@ -4,6 +4,8 @@
 @using System.Security.Claims
 @inject IWorkSessionService WorkSessionService
 @inject AuthenticationStateProvider AuthStateProvider
+@inject ISnackbar Snackbar
+@inject ILogger<Statistics> Logger
 @attribute [StreamRendering]
 
 <PageTitle>Estadísticas - GHL Control de Horarios</PageTitle>
@@ -140,7 +142,8 @@ else
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"Error loading stats: {ex.Message}");
+            Logger.LogError(ex, "Error loading statistics");
+            Snackbar.Add("Ocurrió un error al cargar las estadísticas. Inténtalo de nuevo más tarde.", Severity.Error);
         }
         finally
         {

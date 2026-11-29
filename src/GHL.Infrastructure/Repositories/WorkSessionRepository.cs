@@ -14,11 +14,11 @@ public class WorkSessionRepository : IWorkSessionRepository
         _context = context;
     }
     
-    public async Task<WorkSession?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default)
+    public async Task<WorkSession?> GetByIdAsync(string userId, Guid id, CancellationToken cancellationToken = default)
     {
         return await _context.WorkSessions
             .Include(w => w.Breaks)
-            .FirstOrDefaultAsync(w => w.Id == id, cancellationToken);
+            .FirstOrDefaultAsync(w => w.UserId == userId && w.Id == id, cancellationToken);
     }
     
     public async Task<WorkSession?> GetActiveSessionByUserIdAsync(string userId, CancellationToken cancellationToken = default)

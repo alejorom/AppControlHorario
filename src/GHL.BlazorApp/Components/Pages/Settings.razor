@@ -342,7 +342,8 @@
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Error inesperado: {ex.Message}", Severity.Error);
+            Logger.LogError(ex, "Failed to change password");
+            Snackbar.Add("Ocurrió un error inesperado al cambiar la contraseña. Inténtalo de nuevo más tarde.", Severity.Error);
         }
         finally
         {
@@ -385,7 +386,8 @@
             }
             catch (Exception ex)
             {
-                Snackbar.Add($"Error crítico al intentar eliminar datos: {ex.Message}", Severity.Error);
+                Logger.LogError(ex, "Failed to delete user work sessions");
+                Snackbar.Add("Ocurrió un error inesperado al eliminar los registros. Inténtalo de nuevo más tarde.", Severity.Error);
             }
             finally
             {

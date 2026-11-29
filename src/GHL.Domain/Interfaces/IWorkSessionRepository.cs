@@ -7,7 +7,7 @@ namespace GHL.Domain.Interfaces;
 /// </summary>
 public interface IWorkSessionRepository
 {
-    Task<WorkSession?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default);
+    Task<WorkSession?> GetByIdAsync(string userId, Guid id, CancellationToken cancellationToken = default);
     Task<WorkSession?> GetActiveSessionByUserIdAsync(string userId, CancellationToken cancellationToken = default);
     Task<WorkSession> AddAsync(WorkSession session, CancellationToken cancellationToken = default);
     Task UpdateAsync(WorkSession session, CancellationToken cancellationToken = default);

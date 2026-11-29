@@ -1,4 +1,4 @@
-﻿@page "/"
+@page "/"
 @using GHL.Application.DTOs
 @using GHL.Application.Interfaces
 @using System.Security.Claims
@@ -196,7 +196,7 @@ else
         catch (Exception ex)
         {
             Logger.LogError(ex, "Error loading dashboard data");
-            Console.WriteLine($"Error loading data: {ex.Message}");
+            Snackbar.Add("Ocurrió un error al cargar los datos. Inténtalo de nuevo más tarde.", Severity.Error);
         }
         finally
         {
@@ -213,10 +213,14 @@ else
             await LoadData();
             Snackbar.Add("¡Jornada iniciada!", Severity.Success);
         }
+        catch (InvalidOperationException ex)
+        {
+            Snackbar.Add(ex.Message, Severity.Warning);
+        }
         catch (Exception ex)
         {
             Logger.LogError(ex, "Error executing ClockIn");
-            Snackbar.Add($"Error al marcar entrada: {ex.Message}", Severity.Error);
+            Snackbar.Add("Ocurrió un error inesperado al marcar entrada. Inténtalo de nuevo más tarde.", Severity.Error);
         }
         finally
         {
@@ -234,10 +238,14 @@ else
             await LoadData();
             Snackbar.Add("¡Jornada finalizada!", Severity.Success);
         }
+        catch (InvalidOperationException ex)
+        {
+            Snackbar.Add(ex.Message, Severity.Warning);
+        }
         catch (Exception ex)
         {
             Logger.LogError(ex, "Error executing ClockOut");
-            Snackbar.Add($"Error al marcar salida: {ex.Message}", Severity.Error);
+            Snackbar.Add("Ocurrió un error inesperado al marcar salida. Inténtalo de nuevo más tarde.", Severity.Error);
         }
         finally
         {
@@ -255,10 +263,14 @@ else
             await LoadData();
             Snackbar.Add("Pausa iniciada.", Severity.Info);
         }
+        catch (InvalidOperationException ex)
+        {
+            Snackbar.Add(ex.Message, Severity.Warning);
+        }
         catch (Exception ex)
         {
             Logger.LogError(ex, "Error executing StartBreak");
-            Snackbar.Add($"Error al iniciar pausa: {ex.Message}", Severity.Error);
+            Snackbar.Add("Ocurrió un error inesperado al iniciar pausa. Inténtalo de nuevo más tarde.", Severity.Error);
         }
         finally
         {
@@ -276,10 +288,14 @@ else
             await LoadData();
             Snackbar.Add("Pausa finalizada.", Severity.Success);
         }
+        catch (InvalidOperationException ex)
+        {
+            Snackbar.Add(ex.Message, Severity.Warning);
+        }
         catch (Exception ex)
         {
             Logger.LogError(ex, "Error executing EndBreak");
-            Snackbar.Add($"Error al finalizar pausa: {ex.Message}", Severity.Error);
+            Snackbar.Add("Ocurrió un error inesperado al finalizar pausa. Inténtalo de nuevo más tarde.", Severity.Error);
         }
         finally
         {

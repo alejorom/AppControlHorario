@@ -182,6 +182,9 @@
                     _errorMessage = "Debes confirmar tu correo electrónico antes de iniciar sesión.";
                     _showResend = !string.IsNullOrWhiteSpace(Email);
                     break;
+                case "ServiceUnavailable":
+                    _errorMessage = "El servicio no está disponible temporalmente. Inténtalo de nuevo más tarde.";
+                    break;
                 default:
                     _errorMessage = "Correo o contraseña incorrectos.";
                     break;
