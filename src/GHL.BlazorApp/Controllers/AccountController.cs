@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Identity;
 using GHL.Domain.Entities;
@@ -8,13 +9,16 @@ namespace GHL.BlazorApp.Controllers;
 public class AccountController : Controller
 {
     private readonly SignInManager<ApplicationUser> _signInManager;
+    private readonly ILogger<AccountController> _logger;
 
-    public AccountController(SignInManager<ApplicationUser> signInManager)
+    public AccountController(SignInManager<ApplicationUser> signInManager, ILogger<AccountController> logger)
     {
         _signInManager = signInManager;
+        _logger = logger;
     }
 
     [HttpPost("PerformLogin")]
+    [AllowAnonymous]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Login([FromForm] string email, [FromForm] string password, [FromForm] bool rememberMe, [FromForm] string returnUrl = "/")
     {
@@ -26,27 +30,36 @@ public class AccountController : Controller
             return LocalRedirect($"/Account/Login?error=MissingFields&returnUrl={encodedReturnUrl}");
         }
 
-        var result = await _signInManager.PasswordSignInAsync(email, password, rememberMe, lockoutOnFailure: true);
-        if (result.Succeeded)
+        try
         {
-            return LocalRedirect(safeReturnUrl);
-        }
+            var result = await _signInManager.PasswordSignInAsync(email, password, rememberMe, lockoutOnFailure: true);
+            if (result.Succeeded)
+            {
+                return LocalRedirect(safeReturnUrl);
+            }
 
-        if (result.IsLockedOut)
+            if (result.IsLockedOut)
+            {
+                return LocalRedirect($"/Account/Login?error=LockedOut&returnUrl={encodedReturnUrl}");
+            }
+
+            if (result.IsNotAllowed && await IsPasswordValidAsync(email, password))
+            {
+                // Only reveal the unconfirmed state after the password is proven correct
+                return LocalRedirect($"/Account/Login?error=EmailNotConfirmed&email={Uri.EscapeDataString(email)}&returnUrl={encodedReturnUrl}");
+            }
+
+            return LocalRedirect($"/Account/Login?error=InvalidCredentials&returnUrl={encodedReturnUrl}");
+        }
+        catch (Exception ex)
         {
-            return LocalRedirect($"/Account/Login?error=LockedOut&returnUrl={encodedReturnUrl}");
+            _logger.LogError(ex, "Login failed due to a data access or service error");
+            return LocalRedirect($"/Account/Login?error=ServiceUnavailable&returnUrl={encodedReturnUrl}");
         }
-
-        if (result.IsNotAllowed && await IsPasswordValidAsync(email, password))
-        {
-            // Only reveal the unconfirmed state after the password is proven correct
-            return LocalRedirect($"/Account/Login?error=EmailNotConfirmed&email={Uri.EscapeDataString(email)}&returnUrl={encodedReturnUrl}");
-        }
-
-        return LocalRedirect($"/Account/Login?error=InvalidCredentials&returnUrl={encodedReturnUrl}");
     }
 
     [HttpPost("PerformLogout")]
+    [AllowAnonymous]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Logout()
     {
